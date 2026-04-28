@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client Side Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+        }
+        form {
+            width: 300px;
+            padding: 20px;
+            border: 2px solid black;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    
+    Name:
+    <input type="text" id="name">
+    <div id="nameError" class="error"></div>
+
+    Email:
+    <input type="text" id="email">
+    <div id="emailError" class="error"></div>
+
+    Password:
+    <input type="password" id="password">
+    <div id="passwordError" class="error"></div>
+
+    <input type="submit" value="Submit">
+
+    <div id="successMsg" class="success"></div>
+
+</form>
+
+<script>
+function validateForm() {
+    
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let valid = true;
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("successMsg").innerHTML = "";
+
+    if (name == "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    }
+
+    if (email == "") {
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    } 
+    else if (!email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    if (password == "") {
+        document.getElementById("passwordError").innerHTML = "Password is required";
+        valid = false;
+    } 
+    else if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("successMsg").innerHTML = "Form Submitted Successfully!";
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
